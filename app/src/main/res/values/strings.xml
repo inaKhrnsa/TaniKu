@@ -1,0 +1,5 @@
+<resources>
+    <string name="app_name">TaniKu</string>
+    <string name="products_count">Produk Dibeli (%d)</string>
+    <string name="currency_prefix">Rp </string>
+</resources>

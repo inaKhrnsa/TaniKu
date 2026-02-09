@@ -1,0 +1,10 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- Base application theme. -->
+    <style name="Base.Theme.TaniKu" parent="Theme.Material3.DayNight.NoActionBar">
+        <!-- Use brand colors in night theme to avoid default purple accents -->
+        <item name="colorPrimary">@color/brand_green</item>
+        <item name="colorOnPrimary">@color/white</item>
+        <item name="android:statusBarColor">@color/brand_green</item>
+        <item name="android:colorBackground">@color/bg_default</item>
+    </style>
+</resources>

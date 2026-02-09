@@ -1,0 +1,732 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#F9FAFB"
+    tools:context=".NotificationActivity">
+
+    <!-- Header Section -->
+    <androidx.appcompat.widget.Toolbar
+        android:id="@+id/toolbar"
+        android:layout_width="match_parent"
+        android:layout_height="?attr/actionBarSize"
+        android:background="@android:color/white"
+        app:contentInsetStart="0dp"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent">
+
+            <ImageView
+                android:id="@+id/backButton"
+                android:layout_width="24dp"
+                android:layout_height="24dp"
+                android:layout_marginStart="16dp"
+                android:src="@drawable/ic_back"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+
+            <TextView
+                android:id="@+id/titleTextView"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="16dp"
+                android:text="Notifikasi"
+                android:textColor="#374151"
+                android:textSize="18sp"
+                android:textStyle="bold"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintStart_toEndOf="@id/backButton"
+                app:layout_constraintTop_toTopOf="parent" />
+
+            <TextView
+                android:id="@+id/notifCountTextView"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="16dp"
+                android:text="3 notifikasi baru"
+                android:textColor="#2DB008"
+                android:textSize="12sp"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+        </androidx.constraintlayout.widget.ConstraintLayout>
+    </androidx.appcompat.widget.Toolbar>
+
+    <View
+        android:id="@+id/headerDivider"
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:background="#F3F4F6"
+        app:layout_constraintTop_toBottomOf="@id/toolbar" />
+
+    <!-- Filter Tabs -->
+    <HorizontalScrollView
+        android:id="@+id/filterScrollView"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@android:color/white"
+        android:paddingTop="12dp"
+        android:paddingBottom="12dp"
+        android:scrollbars="none"
+        app:layout_constraintTop_toBottomOf="@id/headerDivider">
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:paddingStart="16dp"
+            android:paddingEnd="16dp">
+
+            <TextView
+                android:id="@+id/tabAll"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="12dp"
+                android:background="@drawable/filter_tab_rounded"
+                android:backgroundTint="#2DB008"
+                android:gravity="center"
+                android:paddingStart="24dp"
+                android:paddingTop="8dp"
+                android:paddingEnd="24dp"
+                android:paddingBottom="8dp"
+                android:text="Semua"
+                android:textColor="@android:color/white"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/tabOrder"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="12dp"
+                android:background="@drawable/filter_tab_rounded"
+                android:backgroundTint="#F3F4F6"
+                android:gravity="center"
+                android:paddingStart="24dp"
+                android:paddingTop="8dp"
+                android:paddingEnd="24dp"
+                android:paddingBottom="8dp"
+                android:text="Pesanan"
+                android:textColor="#6B7280" />
+
+            <TextView
+                android:id="@+id/tabPromo"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="12dp"
+                android:background="@drawable/filter_tab_rounded"
+                android:backgroundTint="#F3F4F6"
+                android:gravity="center"
+                android:paddingStart="24dp"
+                android:paddingTop="8dp"
+                android:paddingEnd="24dp"
+                android:paddingBottom="8dp"
+                android:text="Promo"
+                android:textColor="#6B7280" />
+
+            <TextView
+                android:id="@+id/tabInfo"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:background="@drawable/filter_tab_rounded"
+                android:backgroundTint="#F3F4F6"
+                android:gravity="center"
+                android:paddingStart="24dp"
+                android:paddingTop="8dp"
+                android:paddingEnd="24dp"
+                android:paddingBottom="8dp"
+                android:text="Info"
+                android:textColor="#6B7280" />
+        </LinearLayout>
+    </HorizontalScrollView>
+
+    <!-- Notification List -->
+    <androidx.core.widget.NestedScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/filterScrollView">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <!-- 1. Pesanan Sedang Dikirim (Active) -->
+            <androidx.cardview.widget.CardView
+                android:id="@+id/cardOrder1"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="16dp"
+                app:cardCornerRadius="16dp"
+                app:cardElevation="2dp">
+                <androidx.constraintlayout.widget.ConstraintLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content">
+                    <View
+                        android:layout_width="6dp"
+                        android:layout_height="0dp"
+                        android:background="@drawable/notification_indicator_rounded"
+                        app:layout_constraintBottom_toBottomOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toTopOf="parent" />
+                    <ImageView
+                        android:id="@+id/imgOrder1"
+                        android:layout_width="44dp"
+                        android:layout_height="44dp"
+                        android:layout_marginStart="20dp"
+                        android:layout_marginTop="16dp"
+                        android:background="@drawable/circle_icon_background"
+                        android:backgroundTint="#85ABCA"
+                        android:padding="10dp"
+                        android:src="@drawable/ic_package"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toTopOf="parent" />
+                    <TextView
+                        android:id="@+id/txtTitleOrder1"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="16dp"
+                        android:layout_marginEnd="16dp"
+                        android:text="Pesanan Sedang Dikirim"
+                        android:textColor="#374151"
+                        android:textStyle="bold"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toEndOf="@id/imgOrder1"
+                        app:layout_constraintTop_toTopOf="@id/imgOrder1" />
+                    <TextView
+                        android:id="@+id/txtDescOrder1"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:text="Pesanan #TNK-12345 sedang dalam perjalanan. Estimasi tiba besok."
+                        android:textColor="#6B7280"
+                        android:textSize="13sp"
+                        app:layout_constraintEnd_toEndOf="@id/txtTitleOrder1"
+                        app:layout_constraintStart_toStartOf="@id/txtTitleOrder1"
+                        app:layout_constraintTop_toBottomOf="@id/txtTitleOrder1" />
+                    <TextView
+                        android:id="@+id/txtTimeOrder1"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="12dp"
+                        android:layout_marginBottom="16dp"
+                        android:text="5 menit yang lalu"
+                        android:textColor="#9CA3AF"
+                        android:textSize="11sp"
+                        app:layout_constraintBottom_toBottomOf="parent"
+                        app:layout_constraintStart_toStartOf="@id/txtTitleOrder1"
+                        app:layout_constraintTop_toBottomOf="@id/txtDescOrder1" />
+                    <ImageView
+                        android:layout_width="18dp"
+                        android:layout_height="18dp"
+                        android:layout_marginEnd="8dp"
+                        android:src="@drawable/ic_check"
+                        app:layout_constraintBottom_toBottomOf="@id/txtTimeOrder1"
+                        app:layout_constraintEnd_toStartOf="@id/btnDeleteOrder1"
+                        app:layout_constraintTop_toTopOf="@id/txtTimeOrder1" />
+                    <ImageView
+                        android:id="@+id/btnDeleteOrder1"
+                        android:layout_width="18dp"
+                        android:layout_height="18dp"
+                        android:layout_marginEnd="16dp"
+                        android:src="@drawable/ic_menu_delete"
+                        app:layout_constraintBottom_toBottomOf="@id/txtTimeOrder1"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintTop_toTopOf="@id/txtTimeOrder1" />
+                </androidx.constraintlayout.widget.ConstraintLayout>
+            </androidx.cardview.widget.CardView>
+
+            <!-- 2. Diskon 20% (Active) -->
+            <androidx.cardview.widget.CardView
+                android:id="@+id/cardPromo1"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="16dp"
+                app:cardCornerRadius="16dp"
+                app:cardElevation="2dp">
+                <androidx.constraintlayout.widget.ConstraintLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content">
+                    <View
+                        android:layout_width="6dp"
+                        android:layout_height="0dp"
+                        android:background="@drawable/notification_indicator_rounded"
+                        app:layout_constraintBottom_toBottomOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toTopOf="parent" />
+                    <ImageView
+                        android:id="@+id/imgPromo1"
+                        android:layout_width="44dp"
+                        android:layout_height="44dp"
+                        android:layout_marginStart="20dp"
+                        android:layout_marginTop="16dp"
+                        android:background="@drawable/circle_icon_background"
+                        android:backgroundTint="#EB7755"
+                        android:padding="10dp"
+                        android:src="@drawable/ic_tag"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toTopOf="parent" />
+                    <TextView
+                        android:id="@+id/txtTitlePromo1"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="16dp"
+                        android:layout_marginEnd="16dp"
+                        android:text="Diskon 20% Semua Sayuran!"
+                        android:textColor="#374151"
+                        android:textSize="15sp"
+                        android:textStyle="bold"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toEndOf="@id/imgPromo1"
+                        app:layout_constraintTop_toTopOf="@id/imgPromo1" />
+                    <TextView
+                        android:id="@+id/txtDescPromo1"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:text="Dapatkan diskon 20% untuk semua jenis sayuran. Berlaku hingga akhir minggu."
+                        android:textColor="#6B7280"
+                        android:textSize="13sp"
+                        app:layout_constraintEnd_toEndOf="@id/txtTitlePromo1"
+                        app:layout_constraintStart_toStartOf="@id/txtTitlePromo1"
+                        app:layout_constraintTop_toBottomOf="@id/txtTitlePromo1" />
+                    <TextView
+                        android:id="@+id/txtTimePromo1"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="12dp"
+                        android:layout_marginBottom="16dp"
+                        android:text="1 jam yang lalu"
+                        android:textColor="#9CA3AF"
+                        android:textSize="11sp"
+                        app:layout_constraintBottom_toBottomOf="parent"
+                        app:layout_constraintStart_toStartOf="@id/txtTitlePromo1"
+                        app:layout_constraintTop_toBottomOf="@id/txtDescPromo1" />
+                    <ImageView
+                        android:layout_width="18dp"
+                        android:layout_height="18dp"
+                        android:layout_marginEnd="8dp"
+                        android:src="@drawable/ic_check"
+                        app:layout_constraintBottom_toBottomOf="@id/txtTimePromo1"
+                        app:layout_constraintEnd_toStartOf="@id/btnDeletePromo1"
+                        app:layout_constraintTop_toTopOf="@id/txtTimePromo1" />
+                    <ImageView
+                        android:id="@+id/btnDeletePromo1"
+                        android:layout_width="18dp"
+                        android:layout_height="18dp"
+                        android:layout_marginEnd="16dp"
+                        android:src="@drawable/ic_menu_delete"
+                        app:layout_constraintBottom_toBottomOf="@id/txtTimePromo1"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintTop_toTopOf="@id/txtTimePromo1" />
+                </androidx.constraintlayout.widget.ConstraintLayout>
+            </androidx.cardview.widget.CardView>
+
+            <!-- 3. Pesanan Berhasil Dibuat (Gray Indicator) -->
+            <androidx.cardview.widget.CardView
+                android:id="@+id/cardOrder2"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="16dp"
+                app:cardCornerRadius="16dp"
+                app:cardElevation="2dp">
+                <androidx.constraintlayout.widget.ConstraintLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content">
+                    <View
+                        android:layout_width="6dp"
+                        android:layout_height="0dp"
+                        android:background="@drawable/notification_indicator_rounded_gray"
+                        app:layout_constraintBottom_toBottomOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toTopOf="parent" />
+                    <ImageView
+                        android:id="@+id/imgOrder2"
+                        android:layout_width="44dp"
+                        android:layout_height="44dp"
+                        android:layout_marginStart="20dp"
+                        android:layout_marginTop="16dp"
+                        android:background="@drawable/circle_icon_background"
+                        android:backgroundTint="#85ABCA"
+                        android:padding="10dp"
+                        android:src="@drawable/ic_package"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toTopOf="parent" />
+                    <TextView
+                        android:id="@+id/txtTitleOrder2"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="16dp"
+                        android:layout_marginEnd="16dp"
+                        android:text="Pesanan Berhasil Dibuat"
+                        android:textColor="#374151"
+                        android:textSize="15sp"
+                        android:textStyle="bold"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toEndOf="@id/imgOrder2"
+                        app:layout_constraintTop_toTopOf="@id/imgOrder2" />
+                    <TextView
+                        android:id="@+id/txtDescOrder2"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:text="Pesanan Anda #TNK-12345 telah berhasil dibuat. Penjual sedang memproses pesanan."
+                        android:textColor="#6B7280"
+                        android:textSize="13sp"
+                        app:layout_constraintEnd_toEndOf="@id/txtTitleOrder2"
+                        app:layout_constraintStart_toStartOf="@id/txtTitleOrder2"
+                        app:layout_constraintTop_toBottomOf="@id/txtTitleOrder2" />
+                    <TextView
+                        android:id="@+id/txtTimeOrder2"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="12dp"
+                        android:layout_marginBottom="16dp"
+                        android:text="2 jam yang lalu"
+                        android:textColor="#9CA3AF"
+                        android:textSize="11sp"
+                        app:layout_constraintBottom_toBottomOf="parent"
+                        app:layout_constraintStart_toStartOf="@id/txtTitleOrder2"
+                        app:layout_constraintTop_toBottomOf="@id/txtDescOrder2" />
+                    <ImageView
+                        android:id="@+id/btnDeleteOrder2"
+                        android:layout_width="18dp"
+                        android:layout_height="18dp"
+                        android:layout_marginEnd="16dp"
+                        android:src="@drawable/ic_menu_delete"
+                        app:layout_constraintBottom_toBottomOf="@id/txtTimeOrder2"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintTop_toTopOf="@id/txtTimeOrder2" />
+                </androidx.constraintlayout.widget.ConstraintLayout>
+            </androidx.cardview.widget.CardView>
+
+            <!-- 4. Produk Baru Tersedia (Active) -->
+            <androidx.cardview.widget.CardView
+                android:id="@+id/cardInfo1"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="16dp"
+                app:cardCornerRadius="16dp"
+                app:cardElevation="2dp">
+                <androidx.constraintlayout.widget.ConstraintLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content">
+                    <View
+                        android:layout_width="6dp"
+                        android:layout_height="0dp"
+                        android:background="@drawable/notification_indicator_rounded"
+                        app:layout_constraintBottom_toBottomOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toTopOf="parent" />
+                    <ImageView
+                        android:id="@+id/imgInfo1"
+                        android:layout_width="44dp"
+                        android:layout_height="44dp"
+                        android:layout_marginStart="20dp"
+                        android:layout_marginTop="16dp"
+                        android:background="@drawable/circle_icon_background"
+                        android:backgroundTint="#70FB9E"
+                        android:padding="10dp"
+                        android:src="@drawable/ic_info"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toTopOf="parent" />
+                    <TextView
+                        android:id="@+id/txtTitleInfo1"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="16dp"
+                        android:layout_marginEnd="16dp"
+                        android:text="Produk Baru Tersedia"
+                        android:textColor="#374151"
+                        android:textSize="15sp"
+                        android:textStyle="bold"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toEndOf="@id/imgInfo1"
+                        app:layout_constraintTop_toTopOf="@id/imgInfo1" />
+                    <TextView
+                        android:id="@+id/txtDescInfo1"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:text="Cek produk baru dari petani lokal di kategori Buah-buahan!"
+                        android:textColor="#6B7280"
+                        android:textSize="13sp"
+                        app:layout_constraintEnd_toEndOf="@id/txtTitleInfo1"
+                        app:layout_constraintStart_toStartOf="@id/txtTitleInfo1"
+                        app:layout_constraintTop_toBottomOf="@id/txtTitleInfo1" />
+                    <TextView
+                        android:id="@+id/txtTimeInfo1"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="12dp"
+                        android:layout_marginBottom="16dp"
+                        android:text="5 jam yang lalu"
+                        android:textColor="#9CA3AF"
+                        android:textSize="11sp"
+                        app:layout_constraintBottom_toBottomOf="parent"
+                        app:layout_constraintStart_toStartOf="@id/txtTitleInfo1"
+                        app:layout_constraintTop_toBottomOf="@id/txtDescInfo1" />
+                    <ImageView
+                        android:layout_width="18dp"
+                        android:layout_height="18dp"
+                        android:layout_marginEnd="8dp"
+                        android:src="@drawable/ic_check"
+                        app:layout_constraintBottom_toBottomOf="@id/txtTimeInfo1"
+                        app:layout_constraintEnd_toStartOf="@id/btnDeleteInfo1"
+                        app:layout_constraintTop_toTopOf="@id/txtTimeInfo1" />
+                    <ImageView
+                        android:id="@+id/btnDeleteInfo1"
+                        android:layout_width="18dp"
+                        android:layout_height="18dp"
+                        android:layout_marginEnd="16dp"
+                        android:src="@drawable/ic_menu_delete"
+                        app:layout_constraintBottom_toBottomOf="@id/txtTimeInfo1"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintTop_toTopOf="@id/txtTimeInfo1" />
+                </androidx.constraintlayout.widget.ConstraintLayout>
+            </androidx.cardview.widget.CardView>
+
+            <!-- 5. Gratis Ongkir (Inactive) -->
+            <androidx.cardview.widget.CardView
+                android:id="@+id/cardPromo2"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="16dp"
+                app:cardCornerRadius="16dp"
+                app:cardElevation="2dp">
+                <androidx.constraintlayout.widget.ConstraintLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content">
+                    <View
+                        android:layout_width="6dp"
+                        android:layout_height="0dp"
+                        android:background="@drawable/notification_indicator_rounded_gray"
+                        app:layout_constraintBottom_toBottomOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toTopOf="parent" />
+                    <ImageView
+                        android:id="@+id/imgPromo2"
+                        android:layout_width="44dp"
+                        android:layout_height="44dp"
+                        android:layout_marginStart="20dp"
+                        android:layout_marginTop="16dp"
+                        android:background="@drawable/circle_icon_background"
+                        android:backgroundTint="#EB7755"
+                        android:padding="10dp"
+                        android:src="@drawable/ic_tag"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toTopOf="parent" />
+                    <TextView
+                        android:id="@+id/txtTitlePromo2"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="16dp"
+                        android:layout_marginEnd="16dp"
+                        android:text="Gratis Ongkor Min. Belanja 100rb"
+                        android:textColor="#374151"
+                        android:textSize="15sp"
+                        android:textStyle="bold"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toEndOf="@id/imgPromo2"
+                        app:layout_constraintTop_toTopOf="@id/imgPromo2" />
+                    <TextView
+                        android:id="@+id/txtDescPromo2"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:text="Nikmati gratis ongkir untuk pembelian minimal Rp 100.000. Promo terbatas!"
+                        android:textColor="#6B7280"
+                        android:textSize="13sp"
+                        app:layout_constraintEnd_toEndOf="@id/txtTitlePromo2"
+                        app:layout_constraintStart_toStartOf="@id/txtTitlePromo2"
+                        app:layout_constraintTop_toBottomOf="@id/txtTitlePromo2" />
+                    <TextView
+                        android:id="@+id/txtTimePromo2"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="12dp"
+                        android:layout_marginBottom="16dp"
+                        android:text="1 hari yang lalu"
+                        android:textColor="#9CA3AF"
+                        android:textSize="11sp"
+                        app:layout_constraintBottom_toBottomOf="parent"
+                        app:layout_constraintStart_toStartOf="@id/txtTitlePromo2"
+                        app:layout_constraintTop_toBottomOf="@id/txtDescPromo2" />
+                    <ImageView
+                        android:id="@+id/btnDeletePromo2"
+                        android:layout_width="18dp"
+                        android:layout_height="18dp"
+                        android:layout_marginEnd="16dp"
+                        android:src="@drawable/ic_menu_delete"
+                        app:layout_constraintBottom_toBottomOf="@id/txtTimePromo2"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintTop_toTopOf="@id/txtTimePromo2" />
+                </androidx.constraintlayout.widget.ConstraintLayout>
+            </androidx.cardview.widget.CardView>
+
+            <!-- 6. Pesanan Telah Diterima (Inactive) -->
+            <androidx.cardview.widget.CardView
+                android:id="@+id/cardOrder3"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="16dp"
+                app:cardCornerRadius="16dp"
+                app:cardElevation="2dp">
+                <androidx.constraintlayout.widget.ConstraintLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content">
+                    <View
+                        android:layout_width="6dp"
+                        android:layout_height="0dp"
+                        android:background="@drawable/notification_indicator_rounded_gray"
+                        app:layout_constraintBottom_toBottomOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toTopOf="parent" />
+                    <ImageView
+                        android:id="@+id/imgOrder3"
+                        android:layout_width="44dp"
+                        android:layout_height="44dp"
+                        android:layout_marginStart="20dp"
+                        android:layout_marginTop="16dp"
+                        android:background="@drawable/circle_icon_background"
+                        android:backgroundTint="#85ABCA"
+                        android:padding="10dp"
+                        android:src="@drawable/ic_package"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toTopOf="parent" />
+                    <TextView
+                        android:id="@+id/txtTitleOrder3"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="16dp"
+                        android:layout_marginEnd="16dp"
+                        android:text="Pesanan Telah Diterima"
+                        android:textColor="#374151"
+                        android:textSize="15sp"
+                        android:textStyle="bold"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toEndOf="@id/imgOrder3"
+                        app:layout_constraintTop_toTopOf="@id/imgOrder3" />
+                    <TextView
+                        android:id="@+id/txtDescOrder3"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:text="Pesanan #TNK-12340 telah diterima. Terima kasih telah berbelanja!"
+                        android:textColor="#6B7280"
+                        android:textSize="13sp"
+                        app:layout_constraintEnd_toEndOf="@id/txtTitleOrder3"
+                        app:layout_constraintStart_toStartOf="@id/txtTitleOrder3"
+                        app:layout_constraintTop_toBottomOf="@id/txtTitleOrder3" />
+                    <TextView
+                        android:id="@+id/txtTimeOrder3"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="12dp"
+                        android:layout_marginBottom="16dp"
+                        android:text="2 hari yang lalu"
+                        android:textColor="#9CA3AF"
+                        android:textSize="11sp"
+                        app:layout_constraintBottom_toBottomOf="parent"
+                        app:layout_constraintStart_toStartOf="@id/txtTitleOrder3"
+                        app:layout_constraintTop_toBottomOf="@id/txtDescOrder3" />
+                    <ImageView
+                        android:id="@+id/btnDeleteOrder3"
+                        android:layout_width="18dp"
+                        android:layout_height="18dp"
+                        android:layout_marginEnd="16dp"
+                        android:src="@drawable/ic_menu_delete"
+                        app:layout_constraintBottom_toBottomOf="@id/txtTimeOrder3"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintTop_toTopOf="@id/txtTimeOrder3" />
+                </androidx.constraintlayout.widget.ConstraintLayout>
+            </androidx.cardview.widget.CardView>
+
+            <!-- 7. Tips Menyimpan Sayuran (Inactive) -->
+            <androidx.cardview.widget.CardView
+                android:id="@+id/cardInfo2"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="16dp"
+                app:cardCornerRadius="16dp"
+                app:cardElevation="2dp">
+                <androidx.constraintlayout.widget.ConstraintLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content">
+                    <View
+                        android:layout_width="6dp"
+                        android:layout_height="0dp"
+                        android:background="@drawable/notification_indicator_rounded_gray"
+                        app:layout_constraintBottom_toBottomOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toTopOf="parent" />
+                    <ImageView
+                        android:id="@+id/imgInfo2"
+                        android:layout_width="44dp"
+                        android:layout_height="44dp"
+                        android:layout_marginStart="20dp"
+                        android:layout_marginTop="16dp"
+                        android:background="@drawable/circle_icon_background"
+                        android:backgroundTint="#70FB9E"
+                        android:padding="10dp"
+                        android:src="@drawable/ic_info"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toTopOf="parent" />
+                    <TextView
+                        android:id="@+id/txtTitleInfo2"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="16dp"
+                        android:layout_marginEnd="16dp"
+                        android:text="Tips Menyimpan Sayuran"
+                        android:textColor="#374151"
+                        android:textSize="15sp"
+                        android:textStyle="bold"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toEndOf="@id/imgInfo2"
+                        app:layout_constraintTop_toTopOf="@id/imgInfo2" />
+                    <TextView
+                        android:id="@+id/txtDescInfo2"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:text="Pelajari cara terbaik menyimpan sayuran agar tetap segar lebih lama."
+                        android:textColor="#6B7280"
+                        android:textSize="13sp"
+                        app:layout_constraintEnd_toEndOf="@id/txtTitleInfo2"
+                        app:layout_constraintStart_toStartOf="@id/txtTitleInfo2"
+                        app:layout_constraintTop_toBottomOf="@id/txtTitleInfo2" />
+                    <TextView
+                        android:id="@+id/txtTimeInfo2"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="12dp"
+                        android:layout_marginBottom="16dp"
+                        android:text="3 hari yang lalu"
+                        android:textColor="#9CA3AF"
+                        android:textSize="11sp"
+                        app:layout_constraintBottom_toBottomOf="parent"
+                        app:layout_constraintStart_toStartOf="@id/txtTitleInfo2"
+                        app:layout_constraintTop_toBottomOf="@id/txtDescInfo2" />
+                    <ImageView
+                        android:id="@+id/btnDeleteInfo2"
+                        android:layout_width="18dp"
+                        android:layout_height="18dp"
+                        android:layout_marginEnd="16dp"
+                        android:src="@drawable/ic_menu_delete"
+                        app:layout_constraintBottom_toBottomOf="@id/txtTimeInfo2"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintTop_toTopOf="@id/txtTimeInfo2" />
+                </androidx.constraintlayout.widget.ConstraintLayout>
+            </androidx.cardview.widget.CardView>
+
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

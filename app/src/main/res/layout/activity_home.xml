@@ -1,0 +1,539 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/bg_default"
+    tools:context=".HomeActivity">
+
+    <!-- Header Section -->
+    <View
+        android:id="@+id/headerBackground"
+        android:layout_width="match_parent"
+        android:layout_height="180dp"
+        android:background="@drawable/header_home_background"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <TextView
+        android:id="@+id/greetingLabel"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="20dp"
+        android:layout_marginTop="20dp"
+        android:text="Halo,"
+        android:textColor="#E5E7EB"
+        android:textSize="14sp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <TextView
+        android:id="@+id/userName"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="ina"
+        android:textColor="@android:color/white"
+        android:textSize="20sp"
+        android:textStyle="bold"
+        app:layout_constraintStart_toStartOf="@+id/greetingLabel"
+        app:layout_constraintTop_toBottomOf="@+id/greetingLabel" />
+
+    <FrameLayout
+        android:id="@+id/notificationContainer"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginEnd="12dp"
+        app:layout_constraintBottom_toBottomOf="@+id/userName"
+        app:layout_constraintEnd_toStartOf="@+id/cartBadge"
+        app:layout_constraintTop_toTopOf="@+id/greetingLabel">
+
+        <ImageView
+            android:id="@+id/notificationBadge"
+            android:layout_width="36dp"
+            android:layout_height="36dp"
+            android:background="@drawable/circle_icon_background"
+            android:padding="8dp"
+            android:src="@drawable/ic_notification" />
+
+        <View
+            android:layout_width="8dp"
+            android:layout_height="8dp"
+            android:layout_gravity="top|end"
+            android:layout_marginTop="4dp"
+            android:layout_marginEnd="4dp"
+            android:background="@drawable/notification_badge_dot" />
+    </FrameLayout>
+
+    <ImageView
+        android:id="@+id/cartBadge"
+        android:layout_width="36dp"
+        android:layout_height="36dp"
+        android:layout_marginEnd="20dp"
+        android:background="@drawable/circle_icon_background"
+        android:padding="8dp"
+        android:src="@drawable/ic_cart"
+        app:layout_constraintBottom_toBottomOf="@+id/userName"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="@+id/greetingLabel" />
+
+    <!-- Corrected Cart Notification Dot Position -->
+    <View
+        android:id="@+id/cartBadgeText"
+        android:layout_width="8dp"
+        android:layout_height="8dp"
+        android:layout_marginTop="4dp"
+        android:layout_marginEnd="4dp"
+        android:background="@drawable/notification_badge_dot"
+        android:visibility="gone"
+        app:layout_constraintEnd_toEndOf="@+id/cartBadge"
+        app:layout_constraintTop_toTopOf="@+id/cartBadge" />
+
+    <EditText
+        android:id="@+id/searchHome"
+        android:layout_width="0dp"
+        android:layout_height="48dp"
+        android:layout_marginStart="20dp"
+        android:layout_marginTop="20dp"
+        android:layout_marginEnd="20dp"
+        android:background="@drawable/search_background_home"
+        android:drawableStart="@drawable/ic_search"
+        android:drawablePadding="10dp"
+        android:focusable="false"
+        android:clickable="true"
+        android:hint="Cari produk..."
+        android:paddingStart="15dp"
+        android:textColorHint="#FFFFFF"
+        android:textSize="14sp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/userName" />
+
+    <!-- Content Area -->
+    <androidx.core.widget.NestedScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        app:layout_constraintBottom_toTopOf="@+id/navDivider"
+        app:layout_constraintTop_toBottomOf="@+id/headerBackground">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="20dp">
+
+            <!-- Category Section -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Kategori"
+                android:textColor="#374151"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+
+            <GridLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:columnCount="4">
+
+                <!-- Sayuran -->
+                <LinearLayout
+                    android:id="@+id/catSayuran"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_columnWeight="1"
+                    android:gravity="center"
+                    android:orientation="vertical"
+                    android:clickable="true"
+                    android:focusable="true">
+                    <ImageView
+                        android:layout_width="60dp"
+                        android:layout_height="60dp"
+                        android:background="@drawable/category_bg_item"
+                        android:backgroundTint="#BAFAD0"
+                        android:padding="12dp"
+                        android:src="@drawable/vegetable" />
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:text="Sayuran"
+                        android:textColor="#4B5563"
+                        android:textSize="12sp" />
+                </LinearLayout>
+
+                <!-- Buah -->
+                <LinearLayout
+                    android:id="@+id/catBuah"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_columnWeight="1"
+                    android:gravity="center"
+                    android:orientation="vertical"
+                    android:clickable="true"
+                    android:focusable="true">
+                    <ImageView
+                        android:layout_width="60dp"
+                        android:layout_height="60dp"
+                        android:background="@drawable/category_bg_item"
+                        android:backgroundTint="#F9C7BB"
+                        android:padding="12dp"
+                        android:src="@drawable/fruit" />
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:text="Buah"
+                        android:textColor="#4B5563"
+                        android:textSize="12sp" />
+                </LinearLayout>
+
+                <!-- Pangan -->
+                <LinearLayout
+                    android:id="@+id/catPangan"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_columnWeight="1"
+                    android:gravity="center"
+                    android:orientation="vertical"
+                    android:clickable="true"
+                    android:focusable="true">
+                    <ImageView
+                        android:layout_width="60dp"
+                        android:layout_height="60dp"
+                        android:background="@drawable/category_bg_item"
+                        android:backgroundTint="#D3F2EE"
+                        android:padding="12dp"
+                        android:src="@drawable/rice" />
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:text="Pangan"
+                        android:textColor="#4B5563"
+                        android:textSize="12sp" />
+                </LinearLayout>
+
+                <!-- Rempah -->
+                <LinearLayout
+                    android:id="@+id/catRempah"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_columnWeight="1"
+                    android:gravity="center"
+                    android:orientation="vertical"
+                    android:clickable="true"
+                    android:focusable="true">
+                    <ImageView
+                        android:layout_width="60dp"
+                        android:layout_height="60dp"
+                        android:background="@drawable/category_bg_item"
+                        android:backgroundTint="#FEF3C6"
+                        android:padding="12dp"
+                        android:src="@drawable/tea" />
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:text="Rempah"
+                        android:textColor="#4B5563"
+                        android:textSize="12sp" />
+                </LinearLayout>
+            </GridLayout>
+
+            <!-- Featured Product Section -->
+            <RelativeLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="24dp">
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Produk Unggulan"
+                    android:textColor="#374151"
+                    android:textSize="16sp"
+                    android:textStyle="bold" />
+            </RelativeLayout>
+
+            <!-- Product Items List -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:orientation="vertical"
+                android:paddingBottom="80dp">
+
+                <!-- 1. Tomat Segar -->
+                <androidx.cardview.widget.CardView
+                    android:id="@+id/cardBest1"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="12dp"
+                    app:cardCornerRadius="16dp"
+                    app:cardElevation="2dp">
+                    <LinearLayout android:orientation="horizontal" android:padding="12dp" android:layout_width="match_parent" android:layout_height="wrap_content">
+                        <FrameLayout android:layout_width="100dp" android:layout_height="100dp">
+                            <ImageView android:scaleType="centerCrop" android:src="@drawable/tomat" android:layout_width="match_parent" android:layout_height="match_parent" />
+                            <TextView android:text="Promo" android:textColor="@android:color/white" android:textSize="10sp" android:background="@drawable/promo_tag_background" android:paddingStart="8dp" android:paddingEnd="8dp" android:paddingTop="2dp" android:paddingBottom="2dp" android:layout_margin="8dp" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+                        </FrameLayout>
+                        <LinearLayout android:layout_marginStart="16dp" android:gravity="center_vertical" android:orientation="vertical" android:layout_width="match_parent" android:layout_height="match_parent">
+                            <TextView android:text="Tomat Merah" android:textColor="#374151" android:textSize="16sp" android:textStyle="bold" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+                            <TextView android:text="Rp 15.000 / kg" android:textColor="#2DB008" android:textStyle="bold" android:layout_marginTop="4dp" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+                            <LinearLayout android:layout_marginTop="8dp" android:gravity="center_vertical" android:layout_width="wrap_content" android:layout_height="wrap_content">
+                                <ImageView android:src="@drawable/btn_star_big_on" android:layout_width="14dp" android:layout_height="14dp" />
+                                <TextView android:text="4.8" android:textColor="#4B5563" android:textSize="12sp" android:layout_marginStart="4dp" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+                                <TextView android:text="• Terjual 234" android:textColor="#6B7280" android:textSize="12sp" android:layout_marginStart="8dp" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+                            </LinearLayout>
+                        </LinearLayout>
+                    </LinearLayout>
+                </androidx.cardview.widget.CardView>
+
+                <!-- 2. Jagung Manis -->
+                <androidx.cardview.widget.CardView
+                    android:id="@+id/cardBest2"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="12dp"
+                    app:cardCornerRadius="16dp"
+                    app:cardElevation="2dp">
+                    <LinearLayout android:orientation="horizontal" android:padding="12dp" android:layout_width="match_parent" android:layout_height="wrap_content">
+                        <FrameLayout android:layout_width="100dp" android:layout_height="100dp">
+                            <ImageView android:scaleType="centerCrop" android:src="@drawable/jagung_manis" android:layout_width="match_parent" android:layout_height="match_parent" />
+                            <TextView android:text="Terlaris" android:textColor="@android:color/white" android:textSize="10sp" android:background="@drawable/terlaris_tag_background" android:paddingStart="8dp" android:paddingEnd="8dp" android:paddingTop="2dp" android:paddingBottom="2dp" android:layout_margin="8dp" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+                        </FrameLayout>
+                        <LinearLayout android:layout_marginStart="16dp" android:gravity="center_vertical" android:orientation="vertical" android:layout_width="match_parent" android:layout_height="match_parent">
+                            <TextView android:text="Jagung Manis" android:textColor="#374151" android:textSize="16sp" android:textStyle="bold" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+                            <TextView android:text="Rp 12.000 / kg" android:textColor="#2DB008" android:textStyle="bold" android:layout_marginTop="4dp" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+                            <LinearLayout android:layout_marginTop="8dp" android:gravity="center_vertical" android:layout_width="wrap_content" android:layout_height="wrap_content">
+                                <ImageView android:src="@drawable/btn_star_big_on" android:layout_width="14dp" android:layout_height="14dp" />
+                                <TextView android:text="4.6" android:textColor="#4B5563" android:textSize="12sp" android:layout_marginStart="4dp" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+                                <TextView android:text="• Terjual 189" android:textColor="#6B7280" android:textSize="12sp" android:layout_marginStart="8dp" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+                            </LinearLayout>
+                        </LinearLayout>
+                    </LinearLayout>
+                </androidx.cardview.widget.CardView>
+
+                <!-- 3. Beras Cianjur -->
+                <androidx.cardview.widget.CardView
+                    android:id="@+id/cardBest3"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="12dp"
+                    app:cardCornerRadius="16dp"
+                    app:cardElevation="2dp">
+                    <LinearLayout android:orientation="horizontal" android:padding="12dp" android:layout_width="match_parent" android:layout_height="wrap_content">
+                        <FrameLayout android:layout_width="100dp" android:layout_height="100dp">
+                            <ImageView android:scaleType="centerCrop" android:src="@drawable/beras_premium" android:layout_width="match_parent" android:layout_height="match_parent" />
+                            <TextView android:text="Baru" android:textColor="@android:color/white" android:textSize="10sp" android:background="@drawable/new_tag_background" android:paddingStart="8dp" android:paddingEnd="8dp" android:paddingTop="2dp" android:paddingBottom="2dp" android:layout_margin="8dp" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+                        </FrameLayout>
+                        <LinearLayout android:layout_marginStart="16dp" android:gravity="center_vertical" android:orientation="vertical" android:layout_width="match_parent" android:layout_height="match_parent">
+                            <TextView android:text="Beras Cianjur" android:textColor="#374151" android:textSize="16sp" android:textStyle="bold" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+                            <TextView android:text="Rp 85.000 / 5kg" android:textColor="#2DB008" android:textStyle="bold" android:layout_marginTop="4dp" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+                            <LinearLayout android:layout_marginTop="8dp" android:gravity="center_vertical" android:layout_width="wrap_content" android:layout_height="wrap_content">
+                                <ImageView android:src="@drawable/btn_star_big_on" android:layout_width="14dp" android:layout_height="14dp" />
+                                <TextView android:text="4.8" android:textColor="#4B5563" android:textSize="12sp" android:layout_marginStart="4dp" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+                                <TextView android:text="• Terjual 21" android:textColor="#6B7280" android:textSize="12sp" android:layout_marginStart="8dp" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+                            </LinearLayout>
+                        </LinearLayout>
+                    </LinearLayout>
+                </androidx.cardview.widget.CardView>
+
+                <!-- 4. Mangga Harumanis -->
+                <androidx.cardview.widget.CardView
+                    android:id="@+id/cardBest4"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="12dp"
+                    app:cardCornerRadius="16dp"
+                    app:cardElevation="2dp">
+                    <LinearLayout android:orientation="horizontal" android:padding="12dp" android:layout_width="match_parent" android:layout_height="wrap_content">
+                        <FrameLayout android:layout_width="100dp" android:layout_height="100dp">
+                            <ImageView android:scaleType="centerCrop" android:src="@drawable/mangga_harumanis" android:layout_width="match_parent" android:layout_height="match_parent" />
+                            <TextView android:text="Baru" android:textColor="@android:color/white" android:textSize="10sp" android:background="@drawable/new_tag_background" android:paddingStart="8dp" android:paddingEnd="8dp" android:paddingTop="2dp" android:paddingBottom="2dp" android:layout_margin="8dp" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+                        </FrameLayout>
+                        <LinearLayout android:layout_marginStart="16dp" android:gravity="center_vertical" android:orientation="vertical" android:layout_width="match_parent" android:layout_height="match_parent">
+                            <TextView android:text="Mangga Harumanis" android:textColor="#374151" android:textSize="16sp" android:textStyle="bold" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+                            <TextView android:text="Rp 25.000 / kg" android:textColor="#2DB008" android:textStyle="bold" android:layout_marginTop="4dp" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+                            <LinearLayout android:layout_marginTop="8dp" android:gravity="center_vertical" android:layout_width="wrap_content" android:layout_height="wrap_content">
+                                <ImageView android:src="@drawable/btn_star_big_on" android:layout_width="14dp" android:layout_height="14dp" />
+                                <TextView android:text="4.8" android:textColor="#4B5563" android:textSize="12sp" android:layout_marginStart="4dp" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+                                <TextView android:text="• Terjual 34" android:textColor="#6B7280" android:textSize="12sp" android:layout_marginStart="8dp" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+                            </LinearLayout>
+                        </LinearLayout>
+                    </LinearLayout>
+                </androidx.cardview.widget.CardView>
+
+                <!-- 5. Wortel Lokal -->
+                <androidx.cardview.widget.CardView
+                    android:id="@+id/cardBest5"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="12dp"
+                    app:cardCornerRadius="16dp"
+                    app:cardElevation="2dp">
+                    <LinearLayout android:orientation="horizontal" android:padding="12dp" android:layout_width="match_parent" android:layout_height="wrap_content">
+                        <FrameLayout android:layout_width="100dp" android:layout_height="100dp">
+                            <ImageView android:scaleType="centerCrop" android:src="@drawable/wortel" android:layout_width="match_parent" android:layout_height="match_parent" />
+                            <TextView android:text="Promo" android:textColor="@android:color/white" android:textSize="10sp" android:background="@drawable/promo_tag_background" android:paddingStart="8dp" android:paddingEnd="8dp" android:paddingTop="2dp" android:paddingBottom="2dp" android:layout_margin="8dp" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+                        </FrameLayout>
+                        <LinearLayout android:layout_marginStart="16dp" android:gravity="center_vertical" android:orientation="vertical" android:layout_width="match_parent" android:layout_height="match_parent">
+                            <TextView android:text="Wortel" android:textColor="#374151" android:textSize="16sp" android:textStyle="bold" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+                            <TextView android:text="Rp 12.000 / kg" android:textColor="#2DB008" android:textStyle="bold" android:layout_marginTop="4dp" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+                            <LinearLayout android:layout_marginTop="8dp" android:gravity="center_vertical" android:layout_width="wrap_content" android:layout_height="wrap_content">
+                                <ImageView android:src="@drawable/btn_star_big_on" android:layout_width="14dp" android:layout_height="14dp" />
+                                <TextView android:text="4.7" android:textColor="#4B5563" android:textSize="12sp" android:layout_marginStart="4dp" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+                                <TextView android:text="• Terjual 312" android:textColor="#6B7280" android:textSize="12sp" android:layout_marginStart="8dp" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+                            </LinearLayout>
+                        </LinearLayout>
+                    </LinearLayout>
+                </androidx.cardview.widget.CardView>
+
+                <!-- 6. Bayam Hijau -->
+                <androidx.cardview.widget.CardView
+                    android:id="@+id/cardBest6"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="12dp"
+                    app:cardCornerRadius="16dp"
+                    app:cardElevation="2dp">
+                    <LinearLayout android:orientation="horizontal" android:padding="12dp" android:layout_width="match_parent" android:layout_height="wrap_content">
+                        <FrameLayout android:layout_width="100dp" android:layout_height="100dp">
+                            <ImageView android:scaleType="centerCrop" android:src="@drawable/bayam" android:layout_width="match_parent" android:layout_height="match_parent" />
+                            <TextView android:text="Terlaris" android:textColor="@android:color/white" android:textSize="10sp" android:background="@drawable/terlaris_tag_background" android:paddingStart="8dp" android:paddingEnd="8dp" android:paddingTop="2dp" android:paddingBottom="2dp" android:layout_margin="8dp" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+                        </FrameLayout>
+                        <LinearLayout android:layout_marginStart="16dp" android:gravity="center_vertical" android:orientation="vertical" android:layout_width="match_parent" android:layout_height="match_parent">
+                            <TextView android:text="Bayam Hijau" android:textColor="#374151" android:textSize="16sp" android:textStyle="bold" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+                            <TextView android:text="Rp 5.000 / ikat" android:textColor="#2DB008" android:textStyle="bold" android:layout_marginTop="4dp" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+                            <LinearLayout android:layout_marginTop="8dp" android:gravity="center_vertical" android:layout_width="wrap_content" android:layout_height="wrap_content">
+                                <ImageView android:src="@drawable/btn_star_big_on" android:layout_width="14dp" android:layout_height="14dp" />
+                                <TextView android:text="4.5" android:textColor="#4B5563" android:textSize="12sp" android:layout_marginStart="4dp" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+                                <TextView android:text="• Terjual 450" android:textColor="#6B7280" android:textSize="12sp" android:layout_marginStart="8dp" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+                            </LinearLayout>
+                        </LinearLayout>
+                    </LinearLayout>
+                </androidx.cardview.widget.CardView>
+
+                <!-- 7. Jeruk Sunkist -->
+                <androidx.cardview.widget.CardView
+                    android:id="@+id/cardBest7"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="12dp"
+                    app:cardCornerRadius="16dp"
+                    app:cardElevation="2dp">
+                    <LinearLayout android:orientation="horizontal" android:padding="12dp" android:layout_width="match_parent" android:layout_height="wrap_content">
+                        <FrameLayout android:layout_width="100dp" android:layout_height="100dp">
+                            <ImageView android:scaleType="centerCrop" android:src="@drawable/jeruk" android:layout_width="match_parent" android:layout_height="match_parent" />
+                            <TextView android:text="Baru" android:textColor="@android:color/white" android:textSize="10sp" android:background="@drawable/new_tag_background" android:paddingStart="8dp" android:paddingEnd="8dp" android:paddingTop="2dp" android:paddingBottom="2dp" android:layout_margin="8dp" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+                        </FrameLayout>
+                        <LinearLayout android:layout_marginStart="16dp" android:gravity="center_vertical" android:orientation="vertical" android:layout_width="match_parent" android:layout_height="match_parent">
+                            <TextView android:text="Jeruk Sunkist" android:textColor="#374151" android:textSize="16sp" android:textStyle="bold" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+                            <TextView android:text="Rp 35.000 / kg" android:textColor="#2DB008" android:textStyle="bold" android:layout_marginTop="4dp" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+                            <LinearLayout android:layout_marginTop="8dp" android:gravity="center_vertical" android:layout_width="wrap_content" android:layout_height="wrap_content">
+                                <ImageView android:src="@drawable/btn_star_big_on" android:layout_width="14dp" android:layout_height="14dp" />
+                                <TextView android:text="4.7" android:textColor="#4B5563" android:textSize="12sp" android:layout_marginStart="4dp" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+                                <TextView android:text="• Terjual 89" android:textColor="#6B7280" android:textSize="12sp" android:layout_marginStart="8dp" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+                            </LinearLayout>
+                        </LinearLayout>
+                    </LinearLayout>
+                </androidx.cardview.widget.CardView>
+
+                <!-- 8. Pisang Raja -->
+                <androidx.cardview.widget.CardView
+                    android:id="@+id/cardBest8"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="12dp"
+                    app:cardCornerRadius="16dp"
+                    app:cardElevation="2dp">
+                    <LinearLayout android:orientation="horizontal" android:padding="12dp" android:layout_width="match_parent" android:layout_height="wrap_content">
+                        <FrameLayout android:layout_width="100dp" android:layout_height="100dp">
+                            <ImageView android:scaleType="centerCrop" android:src="@drawable/pisang_raja" android:layout_width="match_parent" android:layout_height="match_parent" />
+                            <TextView android:text="Promo" android:textColor="@android:color/white" android:textSize="10sp" android:background="@drawable/promo_tag_background" android:paddingStart="8dp" android:paddingEnd="8dp" android:paddingTop="2dp" android:paddingBottom="2dp" android:layout_margin="8dp" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+                        </FrameLayout>
+                        <LinearLayout android:layout_marginStart="16dp" android:gravity="center_vertical" android:orientation="vertical" android:layout_width="match_parent" android:layout_height="match_parent">
+                            <TextView android:text="Pisang Raja" android:textColor="#374151" android:textSize="16sp" android:textStyle="bold" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+                            <TextView android:text="Rp 20.000 / sisir" android:textColor="#2DB008" android:textStyle="bold" android:layout_marginTop="4dp" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+                            <LinearLayout android:layout_marginTop="8dp" android:gravity="center_vertical" android:layout_width="wrap_content" android:layout_height="wrap_content">
+                                <ImageView android:src="@drawable/btn_star_big_on" android:layout_width="14dp" android:layout_height="14dp" />
+                                <TextView android:text="4.8" android:textColor="#4B5563" android:textSize="12sp" android:layout_marginStart="4dp" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+                                <TextView android:text="• Terjual 145" android:textColor="#6B7280" android:textSize="12sp" android:layout_marginStart="8dp" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+                            </LinearLayout>
+                        </LinearLayout>
+                    </LinearLayout>
+                </androidx.cardview.widget.CardView>
+
+                <!-- 9. Lada Hitam -->
+                <androidx.cardview.widget.CardView
+                    android:id="@+id/cardBest9"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="12dp"
+                    app:cardCornerRadius="16dp"
+                    app:cardElevation="2dp">
+                    <LinearLayout android:orientation="horizontal" android:padding="12dp" android:layout_width="match_parent" android:layout_height="wrap_content">
+                        <FrameLayout android:layout_width="100dp" android:layout_height="100dp">
+                            <ImageView android:scaleType="centerCrop" android:src="@drawable/lada" android:layout_width="match_parent" android:layout_height="match_parent" />
+                            <TextView android:text="Terlaris" android:textColor="@android:color/white" android:textSize="10sp" android:background="@drawable/terlaris_tag_background" android:paddingStart="8dp" android:paddingEnd="8dp" android:paddingTop="2dp" android:paddingBottom="2dp" android:layout_margin="8dp" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+                        </FrameLayout>
+                        <LinearLayout android:layout_marginStart="16dp" android:gravity="center_vertical" android:orientation="vertical" android:layout_width="match_parent" android:layout_height="match_parent">
+                            <TextView android:text="Lada Hitam" android:textColor="#374151" android:textSize="16sp" android:textStyle="bold" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+                            <TextView android:text="Rp 10.000 / 100g" android:textColor="#2DB008" android:textStyle="bold" android:layout_marginTop="4dp" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+                            <LinearLayout android:layout_marginTop="8dp" android:gravity="center_vertical" android:layout_width="wrap_content" android:layout_height="wrap_content">
+                                <ImageView android:src="@drawable/btn_star_big_on" android:layout_width="14dp" android:layout_height="14dp" />
+                                <TextView android:text="4.7" android:textColor="#4B5563" android:textSize="12sp" android:layout_marginStart="4dp" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+                                <TextView android:text="• Terjual 120" android:textColor="#6B7280" android:textSize="12sp" android:layout_marginStart="8dp" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+                            </LinearLayout>
+                        </LinearLayout>
+                    </LinearLayout>
+                </androidx.cardview.widget.CardView>
+
+                <!-- 10. Singkong -->
+                <androidx.cardview.widget.CardView
+                    android:id="@+id/cardBest10"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="12dp"
+                    app:cardCornerRadius="16dp"
+                    app:cardElevation="2dp">
+                    <LinearLayout android:orientation="horizontal" android:padding="12dp" android:layout_width="match_parent" android:layout_height="wrap_content">
+                        <FrameLayout android:layout_width="100dp" android:layout_height="100dp">
+                            <ImageView android:scaleType="centerCrop" android:src="@drawable/singkong" android:layout_width="match_parent" android:layout_height="match_parent" />
+                            <TextView android:text="Baru" android:textColor="@android:color/white" android:textSize="10sp" android:background="@drawable/new_tag_background" android:paddingStart="8dp" android:paddingEnd="8dp" android:paddingTop="2dp" android:paddingBottom="2dp" android:layout_margin="8dp" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+                        </FrameLayout>
+                        <LinearLayout android:layout_marginStart="16dp" android:gravity="center_vertical" android:orientation="vertical" android:layout_width="match_parent" android:layout_height="match_parent">
+                            <TextView android:text="Singkong" android:textColor="#374151" android:textSize="16sp" android:textStyle="bold" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+                            <TextView android:text="Rp 8.000 / kg" android:textColor="#2DB008" android:textStyle="bold" android:layout_marginTop="4dp" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+                            <LinearLayout android:layout_marginTop="8dp" android:gravity="center_vertical" android:layout_width="wrap_content" android:layout_height="wrap_content">
+                                <ImageView android:src="@drawable/btn_star_big_on" android:layout_width="14dp" android:layout_height="14dp" />
+                                <TextView android:text="4.4" android:textColor="#4B5563" android:textSize="12sp" android:layout_marginStart="4dp" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+                                <TextView android:text="• Terjual 210" android:textColor="#6B7280" android:textSize="12sp" android:layout_marginStart="8dp" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+                            </LinearLayout>
+                        </LinearLayout>
+                    </LinearLayout>
+                </androidx.cardview.widget.CardView>
+            </LinearLayout>
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+
+    <!-- Garis Pembatas Navigasi -->
+    <View
+        android:id="@+id/navDivider"
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:background="#E5E7EB"
+        app:layout_constraintBottom_toTopOf="@+id/bottomNavigationView" />
+
+    <com.google.android.material.bottomnavigation.BottomNavigationView
+        android:id="@+id/bottomNavigationView"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@android:color/white"
+        app:itemIconTint="@color/bottom_nav_color"
+        app:itemTextColor="@color/bottom_nav_color"
+        app:itemBackground="@drawable/bottom_nav_item_bg"
+        app:labelVisibilityMode="labeled"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:menu="@menu/bottom_nav_menu" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+
+    <!-- Brand / theme colors -->
+    <color name="brand_green">#2DB008</color>
+    <color name="brand_green_dark">#219107</color>
+
+    <!-- Greys -->
+    <color name="gray_100">#F3F4F6</color>
+    <color name="gray_300">#D1D5DB</color>
+    <color name="gray_500">#6B7280</color>
+    <color name="gray_700">#374151</color>
+
+    <!-- Background -->
+    <color name="bg_default">#F9FAFB</color>
+</resources>
